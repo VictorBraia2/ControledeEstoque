@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StockMaster ERP - Gestão e Controle de Estoque</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -25,11 +24,8 @@
             }
         }
     </script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +34,6 @@
         body {
             font-family: 'Inter', sans-serif;
         }
-        /* Custom scrollbar for modern look */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -62,7 +57,6 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Mobile Header -->
     <div class="md:hidden flex items-center justify-between p-4 bg-slate-900 border-b border-slate-800 sticky top-0 z-40">
         <div class="flex items-center space-x-3">
             <div class="p-2 bg-brand-600 rounded-lg text-white">
@@ -75,10 +69,8 @@
         </button>
     </div>
 
-    <!-- Sidebar Navigation -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 border-r border-slate-800 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between md:static md:z-auto">
         <div>
-            <!-- Sidebar Header -->
             <div class="p-5 flex items-center justify-between border-b border-slate-800">
                 <div class="flex items-center space-x-3">
                     <div class="p-2 bg-gradient-to-tr from-brand-600 to-indigo-600 rounded-xl text-white shadow-lg shadow-brand-500/20">
@@ -94,7 +86,6 @@
                 </button>
             </div>
 
-            <!-- Navigation Links -->
             <nav class="p-4 space-y-1.5">
                 <button data-target="dashboard" class="nav-btn active w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-brand-400 bg-brand-500/10 border border-brand-500/20">
                     <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
@@ -127,7 +118,6 @@
             </nav>
         </div>
 
-        <!-- System Quick Info Footer -->
         <div class="p-4 border-t border-slate-800">
             <div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700/50">
                 <div class="flex items-center justify-between mb-1">
@@ -142,12 +132,9 @@
         </div>
     </aside>
 
-    <!-- Overlay Mobile Navigation -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden md:hidden"></div>
 
-    <!-- Main Content Container -->
     <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <!-- Top App Bar -->
         <header class="bg-slate-900/50 border-b border-slate-800/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-30 backdrop-blur-md">
             <div>
                 <h2 id="pageTitle" class="text-xl font-bold text-white tracking-tight">Dashboard</h2>
@@ -160,15 +147,10 @@
                 </button>
             </div>
         </header>
-
-        <!-- View Content Area -->
         <div class="p-6 space-y-6">
 
-            <!-- 1. DASHBOARD VIEW -->
             <section id="view-dashboard" class="view-section space-y-6">
-                <!-- KPI Cards Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Total Products Card -->
                     <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
                         <div class="flex justify-between items-start">
                             <div>
@@ -181,8 +163,6 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-3" id="dashTotalItems">0 itens físicos em estoque</p>
                     </div>
-
-                    <!-- Invested Value Card -->
                     <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
                         <div class="flex justify-between items-start">
                             <div>
@@ -197,8 +177,6 @@
                             <i data-lucide="trending-up" class="w-3.5 h-3.5 mr-1"></i> Custo total em estoque
                         </p>
                     </div>
-
-                    <!-- Potential Sales Card -->
                     <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
                         <div class="flex justify-between items-start">
                             <div>
@@ -212,7 +190,6 @@
                         <p class="text-xs text-purple-300 mt-3" id="dashEstimatedProfit">Lucro Est.: R$ 0,00</p>
                     </div>
 
-                    <!-- Realized Sales Card -->
                     <div class="glass-panel p-5 rounded-2xl relative overflow-hidden">
                         <div class="flex justify-between items-start">
                             <div>
@@ -227,9 +204,7 @@
                     </div>
                 </div>
 
-                <!-- Charts Section -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Entradas vs Saídas Bar Chart -->
                     <div class="glass-panel p-5 rounded-2xl lg:col-span-2">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="font-semibold text-white text-base">Movimentação Financeira</h3>
@@ -240,7 +215,6 @@
                         </div>
                     </div>
 
-                    <!-- Category Breakdown Doughnut Chart -->
                     <div class="glass-panel p-5 rounded-2xl">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="font-semibold text-white text-base">Valor por Categoria</h3>
@@ -252,9 +226,7 @@
                     </div>
                 </div>
 
-                <!-- Quick Tables Grid (Low Stock Alerts & Recent Activity) -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Stock Alert Table -->
                     <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -277,14 +249,12 @@
                                         </tr>
                                     </thead>
                                     <tbody id="dashAlertsTable" class="divide-y divide-slate-800/50">
-                                        <!-- Dynamic JS content -->
                                     </tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Recent Activity Table -->
                     <div class="glass-panel p-5 rounded-2xl">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-2">
@@ -306,7 +276,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="dashRecentMovementsTable" class="divide-y divide-slate-800/50">
-                                    <!-- Dynamic JS content -->
                                 </tbody>
                             </table>
                         </div>
@@ -314,9 +283,7 @@
                 </div>
             </section>
 
-            <!-- 2. PRODUCTS VIEW -->
             <section id="view-products" class="view-section hidden space-y-4">
-                <!-- Filter & Search Controls -->
                 <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="relative w-full md:w-80">
                         <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
@@ -336,8 +303,6 @@
                         </select>
                     </div>
                 </div>
-
-                <!-- Products Table -->
                 <div class="glass-panel rounded-2xl overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
@@ -354,14 +319,11 @@
                                 </tr>
                             </thead>
                             <tbody id="productsTableBody" class="divide-y divide-slate-800 text-slate-200">
-                                <!-- JS population -->
                             </tbody>
                         </table>
                     </div>
                 </div>
             </section>
-
-            <!-- 3. ENTRADAS VIEW -->
             <section id="view-entradas" class="view-section hidden space-y-6">
                 <div class="max-w-2xl mx-auto glass-panel p-6 rounded-2xl">
                     <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-800">
@@ -378,7 +340,6 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Selecione o Produto *</label>
                             <select id="entradaProductSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-brand-500">
-                                <!-- JS populated options -->
                             </select>
                         </div>
 
@@ -411,7 +372,6 @@
                 </div>
             </section>
 
-            <!-- 4. SAÍDAS VIEW -->
             <section id="view-saidas" class="view-section hidden space-y-6">
                 <div class="max-w-2xl mx-auto glass-panel p-6 rounded-2xl">
                     <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-800">
@@ -428,11 +388,9 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Selecione o Produto *</label>
                             <select id="saidaProductSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-brand-500">
-                                <!-- JS populated options -->
                             </select>
                         </div>
 
-                        <!-- Current Stock Indicator Badge -->
                         <div id="saidaStockInfo" class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
                             <span class="text-slate-400">Disponível em estoque:</span>
                             <span class="font-bold text-white" id="saidaAvailableQty">0 un.</span>
@@ -467,9 +425,7 @@
                 </div>
             </section>
 
-            <!-- 5. HISTORY VIEW -->
             <section id="view-history" class="view-section hidden space-y-4">
-                <!-- Filters Bar -->
                 <div class="glass-panel p-4 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
                         <label class="block text-[11px] uppercase font-bold text-slate-400 mb-1">Tipo</label>
@@ -496,7 +452,6 @@
                     </div>
                 </div>
 
-                <!-- History Log Table -->
                 <div class="glass-panel rounded-2xl overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
@@ -512,16 +467,13 @@
                                 </tr>
                             </thead>
                             <tbody id="historyTableBody" class="divide-y divide-slate-800 text-slate-200">
-                                <!-- JS Populated -->
                             </tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 6. REPORTS VIEW -->
             <section id="view-reports" class="view-section hidden space-y-6">
-                <!-- Summary Metric Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="glass-panel p-5 rounded-2xl">
                         <p class="text-xs text-slate-400 uppercase font-semibold">Custo das Mercadorias Vendidas (CMV)</p>
@@ -542,7 +494,6 @@
                     </div>
                 </div>
 
-                <!-- Category Financial Performance Table -->
                 <div class="glass-panel p-5 rounded-2xl space-y-4">
                     <h3 class="font-bold text-white text-base">Análise por Categoria de Produtos</h3>
                     <div class="overflow-x-auto">
@@ -558,16 +509,13 @@
                                 </tr>
                             </thead>
                             <tbody id="reportsCategoryBody" class="divide-y divide-slate-800 text-slate-200">
-                                <!-- JS Populated -->
                             </tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- 7. SETTINGS VIEW -->
             <section id="view-settings" class="view-section hidden space-y-6">
-                <!-- Backup & Data Persistence Card -->
                 <div class="glass-panel p-6 rounded-2xl space-y-4">
                     <div class="flex items-center space-x-3 pb-3 border-b border-slate-800">
                         <div class="p-2 bg-brand-500/10 text-brand-400 rounded-xl">
@@ -580,7 +528,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                        <!-- Export JSON -->
                         <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between space-y-3">
                             <div>
                                 <h4 class="font-semibold text-slate-200 text-sm">Exportar Backup</h4>
@@ -592,7 +539,6 @@
                             </button>
                         </div>
 
-                        <!-- Import JSON -->
                         <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between space-y-3">
                             <div>
                                 <h4 class="font-semibold text-slate-200 text-sm">Restaurar de Backup</h4>
@@ -607,7 +553,6 @@
                             </div>
                         </div>
 
-                        <!-- Reset Sample Data -->
                         <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between space-y-3">
                             <div>
                                 <h4 class="font-semibold text-slate-200 text-sm">Restaurar Dados Amostra</h4>
@@ -627,8 +572,6 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Categories Manager Card -->
                 <div class="glass-panel p-6 rounded-2xl space-y-4">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                         <div class="flex items-center space-x-3">
@@ -650,14 +593,12 @@
                     </div>
 
                     <div id="categoryBadgesList" class="flex flex-wrap gap-2 pt-2">
-                        <!-- JS Dynamic Badges -->
                     </div>
                 </div>
             </section>
         </div>
     </main>
 
-    <!-- MODAL: Product Add / Edit -->
     <div id="modalProduct" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
         <div class="glass-panel bg-slate-900 w-full max-w-xl rounded-2xl overflow-hidden border border-slate-800 shadow-2xl flex flex-col max-h-[90vh]">
             <div class="p-5 border-b border-slate-800 flex items-center justify-between">
@@ -685,7 +626,6 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-1">Categoria *</label>
                         <select id="prodCategory" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-brand-500">
-                            <!-- JS Populated -->
                         </select>
                     </div>
                     <div>
@@ -722,7 +662,6 @@
         </div>
     </div>
 
-    <!-- MODAL: Delete Product Confirmation -->
     <div id="modalConfirmDelete" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden">
         <div class="glass-panel bg-slate-900 w-full max-w-md rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-4">
             <div class="flex items-center space-x-3 text-rose-500">
@@ -739,14 +678,11 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
     <script>
-        // Key used for LocalStorage
         const STORAGE_KEY = 'STOCKMASTER_ERP_DATA_V1';
 
-        // Sample initial dataset
         const defaultSampleData = {
             categories: ["Eletrônicos", "Informática", "Acessórios", "Escritório", "Móveis"],
             products: [
@@ -854,21 +790,17 @@
             ]
         };
 
-        // Application State
         let appData = {
             categories: [],
             products: [],
             movements: []
         };
 
-        // Chart instances
         let movementChartInstance = null;
         let categoryChartInstance = null;
 
-        // Pending Delete Action Helper
         let pendingDeleteAction = null;
 
-        // Navigation & Layout Handling
         document.addEventListener('DOMContentLoaded', () => {
             loadStorageData();
             setupEventListeners();
@@ -883,7 +815,6 @@
         }
 
         function setupEventListeners() {
-            // Sidebar Mobile Toggle
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const closeSidebarBtn = document.getElementById('closeSidebarBtn');
             const sidebar = document.getElementById('sidebar');
@@ -897,8 +828,6 @@
             if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleSidebar);
             if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', toggleSidebar);
             if (overlay) overlay.addEventListener('click', toggleSidebar);
-
-            // Nav buttons click
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const target = btn.getAttribute('data-target');
@@ -909,12 +838,10 @@
                 });
             });
 
-            // Forms Submissions
             document.getElementById('productForm').addEventListener('submit', handleSaveProduct);
             document.getElementById('entradaForm').addEventListener('submit', handleEntradaSubmit);
             document.getElementById('saidaForm').addEventListener('submit', handleSaidaSubmit);
 
-            // Real-time calculated totals for movements forms
             document.getElementById('entradaQuantity').addEventListener('input', updateEntradaTotal);
             document.getElementById('entradaUnitPrice').addEventListener('input', updateEntradaTotal);
             document.getElementById('entradaProductSelect').addEventListener('change', onEntradaProductChange);
@@ -923,18 +850,15 @@
             document.getElementById('saidaUnitPrice').addEventListener('input', updateSaidaTotal);
             document.getElementById('saidaProductSelect').addEventListener('change', onSaidaProductChange);
 
-            // Product View Filters
             document.getElementById('productSearchInput').addEventListener('input', renderProductsTable);
             document.getElementById('productCategoryFilter').addEventListener('change', renderProductsTable);
             document.getElementById('productStockFilter').addEventListener('change', renderProductsTable);
 
-            // History View Filters
             document.getElementById('historyTypeFilter').addEventListener('change', renderHistoryTable);
             document.getElementById('historyProductFilter').addEventListener('input', renderHistoryTable);
             document.getElementById('historyStartDate').addEventListener('change', renderHistoryTable);
             document.getElementById('historyEndDate').addEventListener('change', renderHistoryTable);
 
-            // Execute delete button click
             document.getElementById('btnExecuteDelete').addEventListener('click', () => {
                 if (typeof pendingDeleteAction === 'function') {
                     pendingDeleteAction();
@@ -950,7 +874,6 @@
             const targetSec = document.getElementById(`view-${viewName}`);
             if (targetSec) targetSec.classList.remove('hidden');
 
-            // Nav Highlight
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.getAttribute('data-target') === viewName) {
                     btn.classList.add('text-brand-400', 'bg-brand-500/10', 'border', 'border-brand-500/20');
@@ -961,7 +884,6 @@
                 }
             });
 
-            // Page Header Titles
             const titles = {
                 dashboard: { title: 'Dashboard', sub: 'Visão geral em tempo real do controle de estoque' },
                 products: { title: 'Gestão de Produtos', sub: 'Cadastre, edite e monitore os saldos de estoque' },
@@ -977,7 +899,6 @@
                 document.getElementById('pageSubtitle').textContent = titles[viewName].sub;
             }
 
-            // View specific refresh
             if (viewName === 'dashboard') renderDashboard();
             if (viewName === 'products') renderProductsTable();
             if (viewName === 'entradas') populateEntradaSelects();
@@ -989,7 +910,6 @@
             initLucide();
         }
 
-        // Helper Formatting Functions
         function formatBRL(val) {
             return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
         }
@@ -1005,7 +925,6 @@
             return new Date(isoString).toLocaleDateString('pt-BR');
         }
 
-        // Data Storage Functions
         function loadStorageData() {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
@@ -1034,13 +953,11 @@
             document.getElementById('sidebarStockSummary').textContent = `${appData.products.length} prods | ${totalQty} itens | ${alertCount} em alerta`;
         }
 
-        // PRODUCTS MODULE
         function renderProductsTable() {
             const search = document.getElementById('productSearchInput').value.toLowerCase();
             const categoryFilter = document.getElementById('productCategoryFilter').value;
             const stockFilter = document.getElementById('productStockFilter').value;
 
-            // Populate category select filter if empty
             const catFilterSelect = document.getElementById('productCategoryFilter');
             catFilterSelect.innerHTML = '<option value="">Todas as Categorias</option>' +
                 appData.categories.map(c => `<option value="${c}">${c}</option>`).join('');
@@ -1151,7 +1068,6 @@
             const notes = document.getElementById('prodNotes').value.trim();
 
             if (editId) {
-                // Update product
                 const index = appData.products.findIndex(p => p.id === editId);
                 if (index !== -1) {
                     appData.products[index] = {
@@ -1227,7 +1143,6 @@
             openModal('modalConfirmDelete');
         }
 
-        // ENTRADAS & SAÍDAS MOVEMENTS MODULE
         function populateEntradaSelects() {
             const select = document.getElementById('entradaProductSelect');
             select.innerHTML = '<option value="">Selecione um produto...</option>' +
@@ -1266,11 +1181,9 @@
             const prodIndex = appData.products.findIndex(p => p.id === prodId);
             if (prodIndex === -1) return;
 
-            // Update Stock
             appData.products[prodIndex].quantity += qty;
-            appData.products[prodIndex].buyPrice = unitPrice; // Option to update buy price
+            appData.products[prodIndex].buyPrice = unitPrice;
 
-            // Register Movement
             const movement = {
                 id: 'MOV-' + Date.now().toString().slice(-6),
                 productId: prodId,
@@ -1333,16 +1246,13 @@
 
             const product = appData.products[prodIndex];
 
-            // CRITICAL BUSINESS RULE: Prevent output greater than current stock
             if (qty > product.quantity) {
                 showToast(`Quantidade insuficiente em estoque! Disponível: ${product.quantity} un.`, 'error');
                 return;
             }
 
-            // Update Stock
             product.quantity -= qty;
 
-            // Register Movement
             const movement = {
                 id: 'MOV-' + Date.now().toString().slice(-6),
                 productId: prodId,
@@ -1361,7 +1271,6 @@
             populateSaidaSelects();
         }
 
-        // HISTORY MODULE
         function renderHistoryTable() {
             const typeFilter = document.getElementById('historyTypeFilter').value;
             const prodFilter = document.getElementById('historyProductFilter').value.toLowerCase();
@@ -1417,9 +1326,7 @@
             initLucide();
         }
 
-        // DASHBOARD MODULE
         function renderDashboard() {
-            // Metrics Calculations
             const totalProductsCount = appData.products.length;
             const totalItemsCount = appData.products.reduce((sum, p) => sum + p.quantity, 0);
             
@@ -1427,12 +1334,10 @@
             const totalPotential = appData.products.reduce((sum, p) => sum + (p.quantity * p.sellPrice), 0);
             const estimatedProfit = totalPotential - totalInvested;
 
-            // Revenue Realized from Saídas
             const totalRealizedRevenue = appData.movements
                 .filter(m => m.type === 'saida')
                 .reduce((sum, m) => sum + m.totalPrice, 0);
 
-            // COGS Realized (Cost of goods sold)
             const realizedCOGS = appData.movements
                 .filter(m => m.type === 'saida')
                 .reduce((sum, m) => {
@@ -1443,7 +1348,6 @@
 
             const realizedProfit = totalRealizedRevenue - realizedCOGS;
 
-            // Update KPI elements
             document.getElementById('dashTotalProducts').textContent = totalProductsCount;
             document.getElementById('dashTotalItems').textContent = `${totalItemsCount} itens físicos em estoque`;
             document.getElementById('dashInvestedValue').textContent = formatBRL(totalInvested);
@@ -1452,13 +1356,10 @@
             document.getElementById('dashRealizedRevenue').textContent = formatBRL(totalRealizedRevenue);
             document.getElementById('dashRealizedProfit').textContent = `Lucro Realizado: ${formatBRL(realizedProfit)}`;
 
-            // Render Alert Table
             renderDashAlerts();
 
-            // Render Recent Activity Table
             renderDashRecentMovements();
 
-            // Render Charts
             renderDashboardCharts();
         }
 
@@ -1518,10 +1419,8 @@
         }
 
         function renderDashboardCharts() {
-            // 1. Movement Chart (Entradas vs Saídas)
             const ctxMovement = document.getElementById('movementChart').getContext('2d');
             
-            // Total sum of Entradas and Saídas
             const totalEntradas = appData.movements.filter(m => m.type === 'entrada').reduce((sum, m) => sum + m.totalPrice, 0);
             const totalSaidas = appData.movements.filter(m => m.type === 'saida').reduce((sum, m) => sum + m.totalPrice, 0);
 
@@ -1559,7 +1458,6 @@
                 }
             });
 
-            // 2. Category Doughnut Chart
             const ctxCategory = document.getElementById('categoryChart').getContext('2d');
             
             const categoryDataMap = {};
@@ -1602,7 +1500,6 @@
             });
         }
 
-        // REPORTS MODULE
         function renderReportsView() {
             const totalRevenue = appData.movements.filter(m => m.type === 'saida').reduce((sum, m) => sum + m.totalPrice, 0);
             const totalCOGS = appData.movements.filter(m => m.type === 'saida').reduce((sum, m) => {
@@ -1616,7 +1513,6 @@
             document.getElementById('reportRevenue').textContent = formatBRL(totalRevenue);
             document.getElementById('reportRealizedProfit').textContent = formatBRL(realizedProfit);
 
-            // Render Category Financial Summary
             const tbody = document.getElementById('reportsCategoryBody');
             tbody.innerHTML = '';
 
@@ -1646,7 +1542,6 @@
             });
         }
 
-        // SETTINGS & BACKUP MODULE
         function renderSettingsView() {
             renderCategoryBadges();
         }
@@ -1682,7 +1577,6 @@
         }
 
         function removeCategory(catName) {
-            // Check if products are assigned
             const inUse = appData.products.some(p => p.category === catName);
             if (inUse) {
                 showToast(`Não é possível remover a categoria "${catName}" pois há produtos vinculados a ela.`, 'error');
@@ -1749,8 +1643,6 @@
             }
             openModal('modalConfirmDelete');
         }
-
-        // TOAST NOTIFICATIONS SYSTEM
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             
